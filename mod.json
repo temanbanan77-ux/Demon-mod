@@ -1,0 +1,17 @@
+{
+    "geode": "3.0.0-beta.1",
+    "id": "tema.super_demons_mod",
+    "version": "1.0.0",
+    "name": "Super Demons Pack",
+    "developer": "Tema",
+    "description": "Добавляет новые кастомные сложности: Grandpa Demon, Infinity Demon и Super Demon!",
+    "dependencies": [],
+    "resources": {
+        "sprites": [
+            "grandpa_demon.png",
+            "infinity_demon.png",
+            "super_demon.png"
+        ]
+    }
+}
+
