@@ -1,20 +1,40 @@
-name: Build
+name: Build Geode Mod
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
+  workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - name: Windows
+            os: windows-2022
+            target: win
+            
+          - name: Android32
+            os: ubuntu-latest
+            target: android32
+            
+          - name: Android64
+            os: ubuntu-latest
+            target: android64
+
+    name: Build ${{ matrix.config.name }}
+    runs-on: ${{ matrix.config.os }}
 
     steps:
-    - uses: actions/checkout@v3
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Configure CMake
-      run: cmake -B build -S .
-
-    - name: Build
-      run: cmake --build build --config Release
+      - name: Build Mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          bindings: false # Отключаем генерацию тяжелых биндингов для ускорения
+          target: ${{ matrix.config.target }}
+          
