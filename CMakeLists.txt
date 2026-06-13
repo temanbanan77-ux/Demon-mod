@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD 17)
 
 # Указываем, какие C++ файлы нужно скомпилировать
 add_library(${PROJECT_NAME} SHARED
-    src/main.cpp
+    main.cpp
 )
 
 # Здесь мы симулируем подключение к заголовкам Geode
